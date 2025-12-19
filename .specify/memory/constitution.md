@@ -1,55 +1,59 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Simple Calculator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Pure Functions
+All calculator operations MUST be pure functions: given the same inputs, always return the same outputs with no side effects. Functions must be stateless, deterministic, and independently testable.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Input Validation
+All inputs MUST be validated before processing: reject non-numeric values, handle division by zero explicitly, and provide clear error messages. Never return undefined or null results.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First (NON-NEGOTIABLE)
+TDD mandatory: Tests written → User approved → Tests fail → Then implement. Red-Green-Refactor cycle strictly enforced. Each operation must have comprehensive test coverage including edge cases.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Single Responsibility
+Each module/function has ONE responsibility: separate input parsing, calculation logic, and result formatting. No mixed concerns in a single function.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Simple Interface
+Expose a clean, minimal API: add, subtract, multiply, divide functions accepting numbers and returning numbers. No complex configuration or options.
 
-### [PRINCIPLE_6_NAME]
+## Implementation Constraints
 
+### Technology Stack
+- Language: JavaScript/TypeScript (Node.js environment)
+- Testing: Jest framework
+- No external dependencies for core operations
+- Build tool: npm scripts
 
-[PRINCIPLE__DESCRIPTION]
+### Code Standards
+- ES6+ syntax with explicit function declarations
+- JSDoc comments for all public functions
+- Maximum function length: 10 lines
+- No nested ternary operators
+- Prefer readability over cleverness
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Quality Gates
+- All tests must pass (100% coverage)
+- Linter must report zero errors
+- Code review required for all changes
+- Automated tests run on every commit
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Versioning
+- Semantic versioning (MAJOR.MINOR.PATCH)
+- MAJOR: Breaking API changes
+- MINOR: New functionality
+- PATCH: Bug fixes only
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other practices. Amendments require:
+- Documentation of proposed changes
+- Team approval via pull request review
+- Migration plan for existing code
+- Updated version number and amendment date
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All PRs and reviews must verify compliance with these principles. Code complexity beyond simple operations must be explicitly justified and documented.
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-19 | **Last Amended**: 2025-12-19
